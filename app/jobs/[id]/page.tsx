@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getJobById } from "@/lib/jobs";
+import ApplyButton from "@/components/ApplyButton";
 
 export default async function JobDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -35,9 +36,7 @@ export default async function JobDetailsPage({ params }: { params: Promise<{ id:
             </div>
             
             <div className="w-full md:w-auto flex flex-col gap-3">
-              <button className="w-full md:w-auto px-10 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold text-lg transition-all shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:-translate-y-0.5">
-                Apply Now
-              </button>
+              <ApplyButton jobId={job.id} jobTitle={job.title} company={job.company} />
               <button className="w-full md:w-auto px-10 py-4 bg-white border-2 border-slate-200 text-slate-700 rounded-full font-bold text-lg transition-all hover:bg-slate-50">
                 Save Job
               </button>

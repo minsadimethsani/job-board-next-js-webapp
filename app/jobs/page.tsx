@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import JobCard from "@/components/JobCard";
+import JobCardSkeleton from "@/components/JobCardSkeleton";
 import { Job } from "@/data/jobs";
 
 const ITEMS_PER_PAGE = 5;
@@ -186,9 +187,12 @@ export default function JobsPage() {
           {/* Job List Area */}
           <div className="flex-1">
             {loading ? (
-              <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center shadow-sm flex flex-col items-center justify-center">
-                <div className="w-10 h-10 border-4 border-slate-200 border-t-blue-600 rounded-full animate-spin mb-4"></div>
-                <p className="text-slate-600 font-medium">Fetching opportunities...</p>
+              <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div className="divide-y divide-slate-100">
+                  {[...Array(5)].map((_, i) => (
+                    <JobCardSkeleton key={i} />
+                  ))}
+                </div>
               </div>
             ) : (
               <>

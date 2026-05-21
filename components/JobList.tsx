@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import JobCard from "./JobCard";
+import JobListSkeleton from "./JobListSkeleton";
 import { Job } from "@/data/jobs";
 
 const ITEMS_PER_PAGE = 5;
@@ -28,11 +29,15 @@ export default function JobList() {
         setLoading(false);
       }
     }
-    
+
     fetchJobs();
   }, [currentPage]);
 
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+
+  if (loading) {
+    return <JobListSkeleton />;
+  }
 
   return (
     <div className="w-full max-w-5xl mx-auto mt-24 mb-12 relative z-10">
@@ -44,55 +49,46 @@ export default function JobList() {
       </div>
 
       <div className="mx-4 sm:mx-6 lg:mx-8 bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/40 overflow-hidden">
-        {loading ? (
-          <div className="p-16 flex flex-col items-center justify-center">
-            <div className="w-10 h-10 border-4 border-slate-200 border-t-blue-600 rounded-full animate-spin mb-4"></div>
-            <p className="text-slate-600 font-medium">Loading latest jobs...</p>
-          </div>
-        ) : (
-          <>
-            <div className="divide-y divide-slate-100">
-              {jobs.map((job) => (
-                <JobCard key={job.id} job={job} />
-              ))}
-            </div>
-            
-            {/* Pagination Controls */}
-            {totalPages > 1 && (
-              <div className="p-6 sm:p-8 border-t border-slate-200 bg-slate-50/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p className="text-sm text-slate-600 font-medium">
-                  Showing <span className="font-bold text-slate-900">{startIndex + 1}</span> to <span className="font-bold text-slate-900">{Math.min(startIndex + ITEMS_PER_PAGE, totalJobs)}</span> of <span className="font-bold text-slate-900">{totalJobs}</span> jobs
-                </p>
-                <div className="flex items-center gap-2">
-                  <button 
-                    onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                    disabled={currentPage === 1}
-                    className="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
+        <div className="divide-y divide-slate-100">
+          {jobs.map((job) => (
+            <JobCard key={job.id} job={job} />
+          ))}
+        </div>
+
+        {/* Pagination Controls */}
+        {totalPages > 1 && (
+          <div className="p-6 sm:p-8 border-t border-slate-200 bg-slate-50/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-sm text-slate-600 font-medium">
+              Showing <span className="font-bold text-slate-900">{startIndex + 1}</span> to <span className="font-bold text-slate-900">{Math.min(startIndex + ITEMS_PER_PAGE, totalJobs)}</span> of <span className="font-bold text-slate-900">{totalJobs}</span> jobs
+            </p>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                disabled={currentPage === 1}
+                className="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
+              >
+                Previous
+              </button>
+              <div className="flex gap-1 hidden sm:flex">
+                {Array.from({ length: totalPages }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setCurrentPage(i + 1)}
+                    className={`w-10 h-10 rounded-xl text-sm font-bold flex items-center justify-center transition-all ${currentPage === i + 1 ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20 scale-105' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 shadow-sm'}`}
                   >
-                    Previous
+                    {i + 1}
                   </button>
-                  <div className="flex gap-1 hidden sm:flex">
-                    {Array.from({ length: totalPages }).map((_, i) => (
-                      <button
-                        key={i}
-                        onClick={() => setCurrentPage(i + 1)}
-                        className={`w-10 h-10 rounded-xl text-sm font-bold flex items-center justify-center transition-all ${currentPage === i + 1 ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20 scale-105' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 shadow-sm'}`}
-                      >
-                        {i + 1}
-                      </button>
-                    ))}
-                  </div>
-                  <button 
-                    onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                    disabled={currentPage === totalPages}
-                    className="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
-                  >
-                    Next
-                  </button>
-                </div>
+                ))}
               </div>
-            )}
-          </>
+              <button
+                onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                disabled={currentPage === totalPages}
+                className="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
+              >
+                Next
+              </button>
+            </div>
+          </div>
         )}
       </div>
     </div>

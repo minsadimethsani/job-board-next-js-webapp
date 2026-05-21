@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import JobList from "@/components/JobList";
+import dynamic from "next/dynamic";
+import JobListSkeleton from "@/components/JobListSkeleton";
+
+const JobList = dynamic(() => import("@/components/JobList"), {
+  loading: () => <JobListSkeleton />,
+});
 
 export default function Home() {
   return (
